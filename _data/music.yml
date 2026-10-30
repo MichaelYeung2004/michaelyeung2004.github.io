@@ -1,12 +1,13 @@
 # 我的唱片架：每个专辑复制下面的格式，填在 albums 下方。
 # 封面可放在 images/music/ 中，也可以填写完整的 https 图片地址。
 # spotify 请使用 Spotify 的“分享 → 复制专辑链接”。
-# 展示顺序与这里的填写顺序一致，移动整段专辑信息即可调整排序。
+# 页面按 release_date 原始发行日期自动倒序（新到旧），重制版不用重制日期。
 #
 # albums:
 #   - title: "专辑名称"
 #     artist: "歌手 / 乐队"
 #     year: "2026"
+#     release_date: "2026-01-01" # 用引号包住；仅确定年份时可写 "2026"
 #     cover: "/images/music/my-album.jpg"
 #     full_cover: "/images/music/my-album-full.jpg" # 可选：加载后替换小图
 #     spotify: "https://open.spotify.com/album/专辑ID"
@@ -17,6 +18,7 @@
 albums:
   - title: "Abbey Road"
     artist: "The Beatles"
+    release_date: "1969-09-26"
     cover: "/images/music/the-beatles-abbey-road.jpg"
     full_cover: "/images/music/the-beatles-abbey-road-full.jpg"
     spotify: "https://open.spotify.com/album/0ETFjACtuP2ADo6LFhL6HN"
@@ -24,6 +26,7 @@ albums:
 
   - title: "Dookie"
     artist: "Green Day"
+    release_date: "1994-02-01"
     cover: "/images/music/green-day-dookie.jpg"
     full_cover: "/images/music/green-day-dookie-full.jpg"
     spotify: "https://open.spotify.com/album/4uG8q3GPuWHQlRbswMIRS6"
@@ -31,6 +34,7 @@ albums:
 
   - title: "American Idiot"
     artist: "Green Day"
+    release_date: "2004-09-21"
     cover: "/images/music/green-day-american-idiot.jpg"
     full_cover: "/images/music/green-day-american-idiot-full.jpg"
     spotify: "https://open.spotify.com/album/5Qhn2FpGWmTjCuntF09j7g"
@@ -38,6 +42,7 @@ albums:
 
   - title: "Reborn"
     artist: "Fire EX."
+    release_date: "2016-03-25"
     cover: "/images/music/fire-ex-reborn.jpg"
     full_cover: "/images/music/fire-ex-reborn-full.jpg"
     spotify: "https://open.spotify.com/album/085Z2SYvqoao1GwcdidsS7"
@@ -45,6 +50,7 @@ albums:
 
   - title: "HIT ME HARD AND SOFT"
     artist: "Billie Eilish"
+    release_date: "2024-05-17"
     cover: "/images/music/billie-eilish-hit-me-hard-and-soft.jpg"
     full_cover: "/images/music/billie-eilish-hit-me-hard-and-soft-full.jpg"
     spotify: "https://open.spotify.com/album/7aJuG4TFXa2hmE4z1yxc3n"
@@ -52,6 +58,7 @@ albums:
 
   - title: "SABINA之淚"
     artist: "my little airport"
+    release_date: "2021-08-30"
     cover: "/images/music/my-little-airport-sabina.jpg"
     full_cover: "/images/music/my-little-airport-sabina-full.jpg"
     spotify: "https://open.spotify.com/album/5Pw6K47tHMJzjlyMqqF0yf"
@@ -59,7 +66,40 @@ albums:
 
   - title: "黑豹"
     artist: "Black Panther"
+    release_date: "1991" # 原始版本年份；不采用流媒体再版的 1992 年日期
     cover: "/images/music/black-panther.jpg"
     full_cover: "/images/music/black-panther-full.jpg"
     spotify: "https://open.spotify.com/album/33dKa7Yept397zPl3myqoz"
+    tone: "amber"
+
+  - title: "GLOW ON"
+    artist: "Turnstile"
+    release_date: "2021-08-27"
+    cover: "/images/music/turnstile-glow-on.jpg"
+    full_cover: "/images/music/turnstile-glow-on-full.jpg"
+    spotify: "https://open.spotify.com/album/2NrYPcMmQBlbBxopc2XlzS"
+    tone: "rose"
+
+  - title: "OK Computer"
+    artist: "Radiohead"
+    release_date: "1997-05-21"
+    cover: "/images/music/radiohead-ok-computer.jpg"
+    full_cover: "/images/music/radiohead-ok-computer-full.jpg"
+    spotify: "https://open.spotify.com/album/6dVIqQ8qmQ5GBnJ9shOYGE"
+    tone: "blue"
+
+  - title: "Revolver"
+    artist: "The Beatles"
+    release_date: "1966-08-05"
+    cover: "/images/music/the-beatles-revolver.jpg"
+    full_cover: "/images/music/the-beatles-revolver-full.jpg"
+    spotify: "https://open.spotify.com/album/3PRoXYsngSwjEQWR5PsHWR"
+    tone: "sage"
+
+  - title: "万能青年旅店"
+    artist: "万能青年旅店"
+    release_date: "2010-11-12"
+    cover: "/images/music/omnipotent-youth-society.jpg"
+    full_cover: "/images/music/omnipotent-youth-society-full.jpg"
+    spotify: "https://open.spotify.com/album/6gApmv7Klo2uuyTxWkPzXb"
     tone: "amber"

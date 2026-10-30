@@ -13,6 +13,7 @@ albums:
   - title: "专辑名称"
     artist: "歌手 / 乐队"
     year: "2026"
+    release_date: "2026-01-01"
     cover: "/images/music/my-album.jpg"
     full_cover: "/images/music/my-album-full.jpg"
     spotify: "https://open.spotify.com/album/你的专辑ID"
@@ -39,10 +40,21 @@ albums:
 | SABINA之淚 | 3000×3000 | [Apple Music](https://music.apple.com/hk/album/1583189438) |
 | 黑豹 | 1400×1400 | [Apple Music](https://music.apple.com/hk/album/177025348) |
 
+2026-10-30 新增专辑也已对照 Spotify 封面图案，预览图均为 300×300：
+
+| 专辑 | 高清尺寸 | 官方来源 |
+| --- | --- | --- |
+| GLOW ON | 1425×1425 | [Apple Music](https://music.apple.com/us/album/1576430192) |
+| OK Computer | 4000×4000 | [Apple Music](https://music.apple.com/us/album/1097861387) |
+| Revolver | 3000×3000 | [Apple Music](https://music.apple.com/us/album/1441164670) |
+| 万能青年旅店 | 1440×1440 | [Apple Music](https://music.apple.com/cn/album/1538548871) |
+
+排序使用原始发行日期。新专辑日期与上方官方来源一致；《Revolver》使用 1966-08-05，而不是 Spotify 链接对应重制版的 2009 年。《黑豹》只记录首次发行的 1991 年（不以流媒体 1992 年再版日期代替）；其余已有专辑日期可在同表官方来源核对，《Abbey Road》的首次发行日期另见 [The Beatles 官方介绍](https://www.thebeatles.com/abbey-road)。
+
 ## 继续添加、排序、删除
 
 - 同一个 `albums:` 下继续添加 `- title: ...` 段落，不要重复写 `albums:`。每个段落表示一张专辑。
-- 页面按 YAML 中从上到下的填写顺序展示，不再按 Spotify 链接排序；移动整段专辑信息即可自由调整，新专辑写在想展示的位置。
+- 页面按 `release_date` 自动倒序（新到旧），与 YAML 填写位置无关。新增专辑请填写带引号的原始发行日期 `"YYYY-MM-DD"`；只确定年份时可写 `"YYYY"`，不要编造月日。同一年中只写年份的排在日期完整的专辑之后；日期相同时不保证手工顺序。重制版、豪华版也使用原专辑首次发行日期，而非流媒体再版日期。`year` 仅控制可选的年份展示，不参与排序。
 - 桌面端每行四张，平板每行三张，手机端每行两张；紫色方格共用外框和窄隔板，组成一整面立体唱片墙。新增专辑自动换行，末行不足的位置保留空格。
 - 专辑名和歌手显示在浅紫色层板正面；标题换行时层板会自动增高，不会遮住文字。专辑展示名称可以自行简化，Spotify 链接可以仍然指向 Deluxe 等具体版本。
 - 删除一张专辑时，删除它的整个段落。封面文件可以保留或自行删除。
