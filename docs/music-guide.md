@@ -53,6 +53,19 @@ albums:
 
 ## 继续添加、排序、删除
 
+2026-11-29 新增六张，均使用本站 300×300 预览图及下列 Apple Music 高清封面，已与 Spotify 对应封面核对：
+
+| 专辑 | 原始发行日期 | 高清尺寸 | 封面来源 |
+| --- | --- | --- | --- |
+| 冀西南林路行 | 2020-12-22 | 1440×1440 | [Apple Music](https://music.apple.com/hk/album/1545534900) |
+| 1701 | 2014-11-13 | 3000×3000 | [Apple Music](https://music.apple.com/hk/album/1447847933) |
+| MEmento·MORI | 2021-12-22 | 3000×3000 | [Apple Music](https://music.apple.com/tw/album/1783103459) |
+| 醜奴兒 | 2016-02-19 | 3000×3000 | [Apple Music](https://music.apple.com/us/album/1676735354) |
+| 新长征路上的摇滚 | 1989-02-01 | 1440×1440 | [Apple Music](https://music.apple.com/hk/album/1585625540) |
+| Appetite For Destruction | 1987-07-21 | 3000×3000 | [Apple Music](https://music.apple.com/us/album/1377813284) |
+
+日期例外：`1701` 使用 [LINE MUSIC 的 2014-11-13](https://music-tw.line.me/album/1575984)，不采用 Apple 的 2014-01-01 占位日期；`MEmento·MORI` 使用 [艺人 StreetVoice 首发的 2021-12-22](https://streetvoice.com/collage7275/songs/album/97317793/)，不采用串流上架的 12-23；`醜奴兒` 的 2016-02-19 亦由 [乐队 Bandcamp](https://nopartyforcaodong.bandcamp.com/album/the-servile) 核对。用户提供的 Sweet Child O' Mine 单曲链接，已通过 Spotify 所属专辑信息解析为 Appetite For Destruction，唱片架链接指向该专辑。
+
 - 同一个 `albums:` 下继续添加 `- title: ...` 段落，不要重复写 `albums:`。每个段落表示一张专辑。
 - 页面按 `release_date` 自动倒序（新到旧），与 YAML 填写位置无关。新增专辑请填写带引号的原始发行日期 `"YYYY-MM-DD"`；只确定年份时可写 `"YYYY"`，不要编造月日。同一年中只写年份的排在日期完整的专辑之后；日期相同时不保证手工顺序。重制版、豪华版也使用原专辑首次发行日期，而非流媒体再版日期。`year` 仅控制可选的年份展示，不参与排序。
 - 桌面端每行四张，平板每行三张，手机端每行两张；紫色方格共用外框和窄隔板，组成一整面立体唱片墙。新增专辑自动换行，末行不足的位置保留空格。
