@@ -53,6 +53,15 @@ albums:
 
 ## 继续添加、排序、删除
 
+2026-11-29 另新增两张，预览图为 300×300，高清图与 Spotify 封面已作视觉核对：
+
+| 专辑 | 排序日期 | 高清尺寸 | 封面来源 |
+| --- | --- | --- | --- |
+| Never Mind The Bollocks, Here’s The Sex Pistols | 1977-10-28 | 1500×1500 | [Apple Music 英版黄底封面](https://music.apple.com/gb/album/1440810369) |
+| 卡通人物 | 2017（仅年份） | 4000×4000 | [Apple Music](https://music.apple.com/tw/album/1726978518) |
+
+Sex Pistols 使用[乐队官网所述英版首发日期](https://www.sexpistolsofficial.com/records/never-mind-the-bollocks-heres-the-sex-pistols/)，没有选用美国版粉色封面。《卡通人物》的首发月日资料不一致：Apple 记录 11-04、其他资料记为 07-28，艺人 StreetVoice 页面亦存在不同日期，因此暂不编造精确月日，以确定的 2017 年排序。
+
 2026-11-29 新增六张，均使用本站 300×300 预览图及下列 Apple Music 高清封面，已与 Spotify 对应封面核对：
 
 | 专辑 | 原始发行日期 | 高清尺寸 | 封面来源 |

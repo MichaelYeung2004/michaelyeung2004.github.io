@@ -151,3 +151,19 @@ albums:
     full_cover: "/images/music/guns-n-roses-appetite-for-destruction-full.jpg"
     spotify: "https://open.spotify.com/album/28yHV3Gdg30AiB8h8em1eW"
     tone: "rose"
+
+  - title: "Never Mind The Bollocks, Here’s The Sex Pistols"
+    artist: "Sex Pistols"
+    release_date: "1977-10-28"
+    cover: "/images/music/sex-pistols-never-mind-the-bollocks.jpg"
+    full_cover: "/images/music/sex-pistols-never-mind-the-bollocks-full.jpg"
+    spotify: "https://open.spotify.com/album/6ggO3YVhyonYuFWUPBRyIv"
+    tone: "amber"
+
+  - title: "卡通人物"
+    artist: "茄子蛋"
+    release_date: "2017" # 首发月日存在不同记录，保留确定年份
+    cover: "/images/music/eggplantegg-cartoon-character.jpg"
+    full_cover: "/images/music/eggplantegg-cartoon-character-full.jpg"
+    spotify: "https://open.spotify.com/album/7B2LguQ0x6S32wOkT7QgvD"
+    tone: "blue"
