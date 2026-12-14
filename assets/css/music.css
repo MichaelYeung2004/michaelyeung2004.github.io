@@ -1,3 +1,13 @@
+/* Minimal page shell for /music/ so full bootstrap.min.css (161 KB) is not needed. */
+body { margin: 0; padding-top: 5rem; line-height: 1.5; }
+.d-flex { display: flex; }
+.flex-column { flex-direction: column; }
+.min-vh-100 { min-height: 100vh; }
+.flex-grow-1 { flex-grow: 1; }
+.flex-shrink-0 { flex-shrink: 0; }
+main.container-lg { width: 100%; padding-right: 15px; padding-left: 15px; margin-right: auto; margin-left: auto; box-sizing: border-box; }
+@media (min-width: 992px) { main.container-lg { max-width: 960px; } }
+@media (min-width: 1200px) { main.container-lg { max-width: 1140px; } }
 /* A continuous record-store cabinet with recessed square compartments. */
 .music-page { --music-ink:#fff6ff; --music-muted:#e1c7f4; padding:34px 0 64px; }
 .music-page *, .music-page *::before, .music-page *::after { box-sizing:border-box; }
@@ -16,7 +26,7 @@
 }
 .music-album { min-width:0; display:flex; flex-direction:column; position:relative; container-type:inline-size; }
 /* One shared board crosses each cell boundary; never two adjacent half-boards. */
-.music-grid::before,.music-album::after { content:''; position:absolute; top:0; bottom:0; z-index:4; pointer-events:none; background-image:url('../images/music-rail.webp'); background-repeat:no-repeat; background-size:100% 100%; background-position:center; }
+.music-grid::before,.music-album::after { content:''; position:absolute; top:0; bottom:0; z-index:4; pointer-events:none; background-image:url('data:image/webp;base64,UklGRooBAABXRUJQVlA4IH4BAAAwDACdASoPAFkBPikUiUMhoSEQxAAYAoS0spQqc9olqGpEwDFHb4W0Buh+943hOHrAg8m+EB6KkaM4fWIXIm5aFOUmLOzTlPcm/mERDfOGm+WkSfQN9RZPs700YkSvhZA1/r5F+3R8TVEgAPHFmqKuACA6u+EBmv/7aH/1LP/Wh/zZ//5LIHJ9nKzGQRPJ5rfCnrNPJpfL1rdIFUKt/xLZgLj1qieS/6bmwtHTTbwCpFKyZSv4UP8SVfVlQKjRJUpDKEg3E7f0P+dmlfsvzXsa/ktYNJYF6ee4w59sNZ0Oo2fUZqxaHkC42bax4oBtxzmszux4wmlqTrSEPis+cZco0mbkZOZlkkFnKZwVUFhTrws1GGtWY/fi7OZnqJwvqqwEx16d8hODqZuGDCOPuKtjTG9Zk4uLYIeSHaJclCt03zM7Vgtz7rUb9Xg/ERY3lODT2TV/GWkEy4/LB4PPaTm7bITnIIkDn12a+FsSziTZHn/RjvF/jE/mxXBOfAAA'); background-repeat:no-repeat; background-size:100% 100%; background-position:center; }
 .music-grid::before { left:0; width:calc(1.75% / var(--music-columns)); z-index:5; }
 .music-album::after { right:-1.75cqw; width:3.5cqw; }
 .music-album__link,.music-album__link:hover {
@@ -29,13 +39,13 @@
  background:#8e51b8;
 }
 /* Only blank material strips are sampled: no reference artwork, text or logo. */
-.music-album__scenery { position:absolute; inset:0; overflow:hidden; pointer-events:none; }
+.music-album__scenery { position:absolute; inset:0; overflow:hidden; pointer-events:none; contain:layout style paint; }
 .music-album__scenery i { position:absolute; display:block; background-repeat:no-repeat; background-size:100% 100%; background-position:center; }
-.music-album__back { left:5.3%; right:5.3%; top:0; bottom:8.3%; background-image:url('../images/music-back.webp'); }
-.music-album__wall { top:0; bottom:0; width:5.3%; background-image:url('../images/music-side.webp'); }
+.music-album__back { left:5.3%; right:5.3%; top:0; bottom:8.3%; background-image:url('data:image/webp;base64,UklGRgQFAABXRUJQVlA4IPgEAADQJwCdASp1AS0APikUh0MhoQgiUAwBQlpaLBzVcn68+oE7XzBlesw0jiSNsw6fPb0/dtP3Qne+7ys+69AvLt2R4w/43H/WM8gj0c/n9At2tGo+hJDQxpFerf+n3ywEM7cXZ2nLGtVY9sY4l/R/M3eOQN2J7DFAgR0ahnS0jRmAonvJhelt6/UAcKYJMn1RONYcKKrdPB+ZO7XtM8bJuse3xJIk3QaIKNR9rtk/LdYZ1LGXnqAwjzZqE8izDjOnZcUZskrKRnHRDE0/QjBSiZpj8IuJ2fAxz78XmV5/P4zAI0OLTmIxZvVonrIrZsmI2hqAan5lRWzZihG+XsOkuoGpIFFKZ0lJU2u6QxmVPZJoTf4+FQC/ziqHdbR2p6WzNlWnG597ROHl9V+AFR/j62Hxwzei8V0TeUqI8GBGdbD8gfJqnmwmqAAA/v5kfyBBt3SGH/7DR3/6Vj/+w0d9+T/Z2fOv0pax5yePxPL3KmMS6AgJHz8dnHKB93TzqkwrKWSROT01W13oU8/DPfINR7PqwyCitwq7txNQkyjx19eQSHOOj5o6LcUx0eTxxUGBGaJJM7oeUHcC3ahew3BJ13VdUJKGyPAoamJNb6PnmsGj/4GXj7MiPZYm8reJXO8wE4dkj35TPbKeGxFeOKYROj3EG2/WmGk9y0Q69D3ra3Hxmg4bEm258c2yCCrPmfhFn5TONdrtXLZyrSMblMMQK+S8Zqz3+jfbxGs1NjQiUpFTqpbVOYHFKW/qEnDoFc7dO45l3qY0P7R2NzcqtnRs3LiEhaAGSYxy285lylTDcbC+a+8UukZhTsPb/8GoSuiemIsrVKKS1U9bzMHczQgW9P7N+qzSdvoEU5Iy3i0lcgTnlobMo33qq4/+xpLsTYM43l/lmtaKBvfv+dqIyx4RwjSLMWrAupl/GUe6wn72LGCh9qwzCLeJ3rAG5SI7f5vr7uanbyruWmW1eqWYlvu1IoUguhlfEfnBm50IKtGoiBjZKYcTVDfDZXycIbaGgTWdxWmbwhUWqhhq+YR2suMgdNTg2ODm6q4XXV2ys3hvj3v1Y1zc2xpg0PkcIfkm9taWnL5aCOclS8/EA+ms2jVVGSls1XMc2rlAP/0WyFBn6D2edyXp1/pktvzVTI+GW0TaDxh9qePpjjpPdeMg06nI6mD5YZ5BfD+oQILXy+eyHdetA1okyR43UGxde4sydtR9wKIPS+uhFtihoJc8a6LzwblMRgJSaJXgV5xKT4Cb/ix/Hz/J1kWpfEQo/ZhvMujutFC9Nr184N0TFRN+wRZwvwazs2QIdooxdIq3hTjG7PqVYGl/DYSEYpjD1FQoniykDzhjIgm+7X4/PaTHG9EenVhfnHXbU9mP9OahE796Y+5YotJhWITBRQQqL/U2uGfrt79K1vCtLKab5VsEkIn49ZQ4z3hUvKjKoxjhmOFnbOl6cdu4Vm2oPtf13u0LCUTydkzyl7FzJlQ4jJmVtnudkTgd6WQRbgKn7ZHa4qqcBsvklwVkgsjrJNYKZs+j6K7Mz66Q2b7TUeoY+7kvQ7LG00uSCmkEETs6CJSxL4VbeerzmghjwJC2b/9k8rEP3N4FOy6F7n5EKiBKtKFB6kd6fV9FIVn0gm99Dka1m2zJxDAwIgftBLeNyQYwWrdcv4FSbWFBN9ZZdGsQMS3H5jetzT6nq0a7JovgAAA='); }
+.music-album__wall { top:0; bottom:0; width:5.3%; background-image:url('data:image/webp;base64,UklGRogBAABXRUJQVlA4IHwBAADQDQCdASoWAFcBPikUh0OhoSEQYBgChLO2uM/b/Zv4cJJQBG/ACsFtGRmQ7mZTQC6sSvoJ+4urRwUZIdUaa31xGaZNk2cYUXnJf8A97LDzeCrSbofwthJbvsJla1CH4nD1wKKKockR45DJ84q59+G29ACPgVU1AAD+/WX+xNhiP9KrJJ8QF0Og/uGXiAM//YO//84D//oO/1TP8UPNb2DuRsuaVnnSXnkcwA+KJ12ApNWQwemj5PmQQEixYRGWN5gxhQb94BaLuxcShQS6h3HATAZ4gmwAGUAISse2c3gM39Wtr6IiPT2Jk/zNfYn6gnnARJcFdhdyjI9DQFlr53VIhxsNK9jw2yY1Q6mDOo0Cd0wVpINxwFlmXEWlo7knkQmB6IvFmd77CJBHEuuTYt4BaSyj0kSGyQOWRFt81mK2dWy4ZBSFdcfJbBDylDc8sTOpeF86hnVG7kw0uVYFsP/SjOD0OBo2mDBda7xoaBwiftoODvcYe/TJKN3QAA=='); }
 .music-album__wall--left { left:0; clip-path:polygon(0 0,100% 0,100% 91.7%,0 100%); }
 .music-album__wall--right { right:0; transform:scaleX(-1); clip-path:polygon(0 0,100% 0,100% 91.7%,0 100%); }
-.music-album__scenery .music-album__floor { left:0; right:0; bottom:0; height:8.3%; background-image:url('../images/music-floor.webp'); clip-path:polygon(5.3% 0,94.7% 0,100% 100%,0 100%); }
+.music-album__scenery .music-album__floor { left:0; right:0; bottom:0; height:8.3%; background-image:url('data:image/webp;base64,UklGRrYAAABXRUJQVlA4IKoAAAAQBgCdASosAB8APikShkKhoQlbMgwBQllTABOzIcy7Fvt4gvEVCsu7d/CPSNC8OxxvGdz9/DezQzgA/vxIM/+VKN//3IBgIc340EJ16sHP/2Et3/9LOP/+pZ/jy/tT8rPrBHM8CH5CKXC756z0YqNxbjCqlsV/kGB7il15V4QZlKJcbfQD9GSmoPlJ8bXyeW62ujvCwzs5ZkgDE+AKQOQ/M2doJsRDIp4AAA=='); clip-path:polygon(5.3% 0,94.7% 0,100% 100%,0 100%); }
 .music-album__jacket {
  position:absolute; left:11%; bottom:1.6%; width:78%; aspect-ratio:1; overflow:hidden; z-index:1;
  border-radius:1px; background:#d7c6aa;
@@ -54,7 +64,7 @@
 .music-album__caption {
  position:relative; flex:1; min-height:43px; padding:7px 12px 8px;
  min-height:17.5cqw; padding:2cqw 3.5cqw;
- background:url('../images/music-label-grain.svg'),linear-gradient(#b380d7,#a771cd);
+ background:url('data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAEAAAAAgBAMAAABQs2O3AAAAHlBMVEUAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAC3KG9qAAAACHRSTlMHAAAAAAAAAL0iW7gAAAASSURBVHjaY2AYBaNgFIwC7AAABCAAAXzB77gAAAAASUVORK5CYII='),linear-gradient(#b380d7,#a771cd);
  border-top:1px solid #c89be6; border-bottom:1px solid #79479d;
  box-shadow:0 8px 12px #210b3c88,inset 0 1px #e5b9fa22;
  text-shadow:0 1px 1px #38144b33; z-index:2;
