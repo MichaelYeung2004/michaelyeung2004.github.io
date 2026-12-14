@@ -32,15 +32,3 @@ table, figcaption,
 .homepage .sidebar .author__urls_sm {
   font-family: var(--non-blog-font);
 }
-/* The reference uses a serif font specifically for its profile sidebar. */
-.sidebar,
-.sidebar p,
-.sidebar li,
-.sidebar h2, .sidebar h3, .sidebar h4, .sidebar h5, .sidebar h6,
-.homepage .sidebar,
-.homepage .sidebar .author__name,
-.homepage .sidebar .author__bio,
-.homepage .sidebar .author__urls,
-.homepage .sidebar .author__urls_sm {
-  font-family: 'Times New Roman', Times, serif;
-}
