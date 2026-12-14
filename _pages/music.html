@@ -12,7 +12,7 @@ author_profile: false
   {% if albums.size > 0 %}
     <div class="music-cabinet">
     <div class="music-grid">
-      {% for album in albums %}{% include music-album.html album=album %}{% endfor %}
+      {% for album in albums %}{% assign is_eager = false %}{% assign is_priority = false %}{% if forloop.index <= 8 %}{% assign is_eager = true %}{% endif %}{% if forloop.index <= 4 %}{% assign is_priority = true %}{% endif %}{% include music-album.html album=album eager=is_eager priority=is_priority %}{% endfor %}
       {% assign widths = '4,3,2' | split: ',' %}
       {% for width in widths %}
         {% assign columns = width | plus: 0 %}

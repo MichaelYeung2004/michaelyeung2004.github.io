@@ -6,18 +6,30 @@
 
 <meta name="msapplication-TileColor" content="#000000">
 <meta name="theme-color" content="#ffffff">
-<link rel="stylesheet" href="{{ '/assets/css/academicons.css' | relative_url }}"/>
+{% if page.academicons or site.author.dblp or site.author.pubmed or site.author.orcid or site.author.impactstory %}
+<link rel="stylesheet" href="{{ '/assets/css/academicons.min.css' | relative_url }}">
+{% endif %}
 
-<script type="text/x-mathjax-config"> MathJax.Hub.Config({ TeX: { equationNumbers: { autoNumber: "all" } } }); </script>
+{% assign needs_math = false %}
+{% if page.math == true %}
+  {% assign needs_math = true %}
+{% elsif page.layout == 'blog-post' and page.math != false %}
+  {% if page.content contains '$' or page.content contains '\(' or page.content contains '\[' %}
+    {% assign needs_math = true %}
+  {% endif %}
+{% endif %}
+{% if needs_math %}
 <script type="text/x-mathjax-config">
   MathJax.Hub.Config({
+    TeX: { equationNumbers: { autoNumber: "all" } },
     tex2jax: {
       inlineMath: [ ['$','$'], ["\\(","\\)"] ],
       processEscapes: true
     }
   });
 </script>
-<script src='https://cdnjs.cloudflare.com/ajax/libs/mathjax/2.7.4/latest.js?config=TeX-MML-AM_CHTML' async></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/mathjax/2.7.4/latest.js?config=TeX-MML-AM_CHTML" async></script>
+{% endif %}
 
 <!-- end custom head snippets -->
 <style>

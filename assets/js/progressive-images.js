@@ -2,6 +2,7 @@
   "use strict";
 
   var images = document.querySelectorAll("img[data-full-src]");
+  if (!images.length) return;
 
   function loadFullImage(image) {
     var fullSource = image.getAttribute("data-full-src");
@@ -11,6 +12,7 @@
 
     var fullImage = new Image();
     fullImage.decoding = "async";
+    fullImage.fetchPriority = "low";
     fullImage.src = fullSource;
 
     var swapImage = function () {
@@ -42,13 +44,32 @@
     }
   }
 
-  Array.prototype.forEach.call(images, function (image) {
+  function arm(image) {
     if (image.complete && image.naturalWidth > 0) {
       scheduleUpgrade(image);
     } else {
       image.addEventListener("load", function () {
         scheduleUpgrade(image);
       }, { once: true });
+    }
+  }
+
+  var observer = "IntersectionObserver" in window
+    ? new IntersectionObserver(function (entries, obs) {
+        entries.forEach(function (entry) {
+          if (entry.isIntersecting) {
+            obs.unobserve(entry.target);
+            arm(entry.target);
+          }
+        });
+      }, { rootMargin: "200px 0px" })
+    : null;
+
+  Array.prototype.forEach.call(images, function (image) {
+    if (observer && image.getAttribute("loading") === "lazy") {
+      observer.observe(image);
+    } else {
+      arm(image);
     }
   });
 }());

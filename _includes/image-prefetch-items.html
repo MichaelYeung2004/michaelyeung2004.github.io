@@ -6,7 +6,7 @@
   {%- endfor -%}
 {%- endcapture -%}
 {%- assign image_parts = visible_html | split: '<img ' -%}
-{%- assign attributes = 'src,data-full-src' | split: ',' -%}
+{%- assign attributes = 'src' | split: ',' -%}
 {%- for image_part in image_parts offset: 1 -%}
   {%- assign tag = image_part | split: '>' | first | prepend: ' ' -%}
   {%- for attribute in attributes -%}

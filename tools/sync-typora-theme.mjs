@@ -38,8 +38,7 @@ function scope(text) {
     .replace('url(./bg-light.gif)', "url('../vendor/dyzj-light/bg-light.gif')");
 }
 const web = `/* Generated from byte-identical local dyzj-light sources. Do not edit. */
-@import url('../vendor/dyzj-light/source/dy/iconfont.min.css');
-@import url('../vendor/dyzj-light/source/zj/fonts.css');
+/* iconfont.min.css and fonts.css are linked in parallel from blog-shell.html to avoid @import waterfall. */
 /* Keep original rem sizing even though the theme is isolated to the article. */
 html:has(.typora-reader) { font-size: 17px; }
 @scope (.typora-reader) {

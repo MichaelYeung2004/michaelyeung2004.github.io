@@ -1,0 +1,48 @@
+/* Lightweight local Font Awesome 5 CSS for subpages; reuses cached local woff2 fonts. */
+@font-face {
+  font-family: 'Font Awesome 5 Free';
+  font-style: normal;
+  font-weight: 900;
+  font-display: swap;
+  src: url('../../fonts/fa-solid-900.woff2') format('woff2'),
+       url('../../fonts/fa-solid-900.woff') format('woff');
+}
+@font-face {
+  font-family: 'Font Awesome 5 Brands';
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url('../../fonts/fa-brands-400.woff2') format('woff2'),
+       url('../../fonts/fa-brands-400.woff') format('woff');
+}
+.fa, .fas, .fab {
+  -moz-osx-font-smoothing: grayscale;
+  -webkit-font-smoothing: antialiased;
+  display: inline-block;
+  font-style: normal;
+  font-variant: normal;
+  text-rendering: auto;
+  line-height: 1;
+}
+.fa, .fas { font-family: 'Font Awesome 5 Free'; font-weight: 900; }
+.fab { font-family: 'Font Awesome 5 Brands'; font-weight: 400; }
+.fa-fw { text-align: center; width: 1.25em; }
+.fa-arrow-left::before { content: "\f060"; }
+.fa-bars::before { content: "\f0c9"; }
+.fa-book::before { content: "\f02d"; }
+.fa-calendar-alt::before { content: "\f073"; }
+.fa-chevron-down::before { content: "\f078"; }
+.fa-chevron-up::before { content: "\f077"; }
+.fa-clock::before { content: "\f017"; }
+.fa-code::before { content: "\f121"; }
+.fa-envelope::before { content: "\f0e0"; }
+.fa-external-link-alt::before { content: "\f35d"; }
+.fa-file-alt::before { content: "\f15c"; }
+.fa-github::before { content: "\f09b"; }
+.fa-graduation-cap::before { content: "\f19d"; }
+.fa-link::before { content: "\f0c1"; }
+.fa-map::before { content: "\f279"; }
+.fa-search::before { content: "\f002"; }
+.fa-tag::before { content: "\f02b"; }
+.fa-tags::before { content: "\f02c"; }
+.fa-times::before { content: "\f00d"; }

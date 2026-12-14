@@ -13,8 +13,8 @@ baidu_site_verification  :
 
 author:
   name             : "Zhen Yang (杨振)"
-  avatar           : "images/0440c835c573b90f155cf665f41c6b13-optimized.jpg"
-  avatar_full      : "images/0440c835c573b90f155cf665f41c6b13.png"
+  avatar           : "images/0440c835c573b90f155cf665f41c6b13-optimized.webp"
+  avatar_full      : "images/0440c835c573b90f155cf665f41c6b13-full.webp"
   bio              : "Institute of Computing Technology, Chinese Academy of Sciences"
   location         : "Beijing, China"
   employer         :
@@ -93,6 +93,14 @@ exclude:
   - package.json
   - tmp
   - vendor
+  - "*.xlsx"
+  - "images/0440c835c573b90f155cf665f41c6b13.png"
+  - "images/0440c835c573b90f155cf665f41c6b13 - 副本.png"
+  - "images/0440c835c573b90f155cf665f41c6b13-optimized.jpg"
+  - "images/music/*.jpg"
+  - "assets/VPT_motion_tune_method.png"
+  - "assets/VPT_motion_tune_method_optimized.png"
+  - "assets/images/music-reference.png"
 keep_files:
   - .git
   - .svn
