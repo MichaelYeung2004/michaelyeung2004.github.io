@@ -7,8 +7,12 @@ layout: blog-shell
       <div class="typora-reader"><div class="typora-content"><div class="blog-content" id="write">
         <header class="article-header">
           <h1><span>{{ page.title | escape }}</span></h1>
+          {% assign plain_chars = content | strip_html | strip_newlines | replace: ' ', '' | replace: '	', '' | size %}
+          {% assign read_mins = plain_chars | plus: 349 | divided_by: 350 %}
+          {% if read_mins < 1 %}{% assign read_mins = 1 %}{% endif %}
           <div class="article-meta text-muted mb-3">
             <span class="article-date"><i class="fas fa-calendar-alt" aria-hidden="true"></i> <time datetime="{{ page.date | date_to_xmlschema }}">{{ page.date | date: '%B %d, %Y' }}</time></span>
+            <span class="article-reading-time"><i class="fas fa-clock" aria-hidden="true"></i> 约 {{ read_mins }} 分钟（{{ plain_chars }} 字）</span>
             {% if page.tags.size > 0 %}<span class="article-tags"><i class="fas fa-tags" aria-hidden="true"></i> {% for tag in page.tags %}<a class="badge badge-light" href="{{ '/blog/' | relative_url }}?tag={{ tag | url_encode }}" target="_self" aria-label="查看标签：{{ tag | escape }}">{{ tag | escape }}</a>{% endfor %}</span>{% endif %}
           </div>
           {% if page.description %}<p>{{ page.description | escape }}</p>{% endif %}

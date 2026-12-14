@@ -29,16 +29,51 @@ I am Zhen Yang (<span class="name-chinese">杨振</span>), an undergraduate stud
 
 {% include publications-section.html %}
 
-# 🎖 Honors and Awards
+<section class="timeline-panel" id="-honors-and-awards" aria-label="Honors and Awards">
+  <div class="news-panel__head timeline-panel__head" role="heading" aria-level="1"><span class="news-panel__title">🎖 Honors and Awards</span></div>
+  <div class="timeline-panel__body">
+    <ul class="news-timeline">
+      <li class="news-timeline__item">
+        <span class="news-timeline__dot" aria-hidden="true"></span>
+        <time class="news-timeline__date" datetime="2021">2021</time>
+        <p>Provincial First Prize in the China Mathematical Olympiad (CMO) Preliminary Round.</p>
+      </li>
+    </ul>
+  </div>
+</section>
 
-- *2021*, Provincial First Prize in the China Mathematical Olympiad (CMO) Preliminary Round.
+<section class="timeline-panel" id="-educations" aria-label="Educations">
+  <div class="news-panel__head timeline-panel__head" role="heading" aria-level="1"><span class="news-panel__title">📖 Educations</span></div>
+  <div class="timeline-panel__body">
+    <ul class="news-timeline">
+      <li class="news-timeline__item">
+        <span class="news-timeline__dot" aria-hidden="true"></span>
+        <time class="news-timeline__date">2027.09 – 2030.06</time>
+        <p>Master in Computer Technology, Institute of Computing Technology, Chinese Academy of Sciences.</p>
+      </li>
+      <li class="news-timeline__item">
+        <span class="news-timeline__dot" aria-hidden="true"></span>
+        <time class="news-timeline__date">2023.09 – 2027.06</time>
+        <p>Bachelor in Computer Science and Technology, Sun Yat-sen University.</p>
+      </li>
+    </ul>
+  </div>
+</section>
 
-# 📖 Educations
-
-- *Sep. 2027 - Jun. 2030*, Master in Computer Technology, Institute of Computing Technology, Chinese Academy of Sciences.
-- *Sep. 2023 - Jun. 2027*, Bachelor in Computer Science and Technology, Sun Yat-sen University.
-
-# 💻 Research Experience
-
-- *Jan. 2026 - Present*, Research Intern at Stony Brook University, advised by [Chenyu You](https://chenyuyou.me/).
-- *Nov. 2025 - May. 2026*, Research Intern at University of Science and Technology of China, advised by [Shaofeng Zhang](https://sherrylone.github.io/).
+<section class="timeline-panel" id="-research-experience" aria-label="Research Experience">
+  <div class="news-panel__head timeline-panel__head" role="heading" aria-level="1"><span class="news-panel__title">💻 Research Experience</span></div>
+  <div class="timeline-panel__body">
+    <ul class="news-timeline">
+      <li class="news-timeline__item">
+        <span class="news-timeline__dot" aria-hidden="true"></span>
+        <time class="news-timeline__date">2026.01 – Present</time>
+        <p>Research Intern at Stony Brook University, advised by <a href="https://chenyuyou.me/">Chenyu You</a>.</p>
+      </li>
+      <li class="news-timeline__item">
+        <span class="news-timeline__dot" aria-hidden="true"></span>
+        <time class="news-timeline__date">2025.11 – 2026.05</time>
+        <p>Research Intern at University of Science and Technology of China, advised by <a href="https://sherrylone.github.io/">Shaofeng Zhang</a>.</p>
+      </li>
+    </ul>
+  </div>
+</section>

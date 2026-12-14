@@ -42,15 +42,16 @@
 
 @import "publication-cards";
 
-.publications-panel .publications-panel__head--static { cursor: default; }
+.publications-panel .publications-panel__head--static,
+.timeline-panel__head { cursor: default; }
 
 .homepage .page__content h1[id="-honors-and-awards"],
 .homepage .page__content h1[id="-educations"] {
     border-bottom: 1px solid rgba(58, 52, 44, 0.14);
 }
 
-/* News timeline adapted from Pan-Zihao/Pan-Zihao.github.io, scoped to News only. */
-.news-panel, .publications-panel {
+/* News and academic timelines adapted from Pan-Zihao/Pan-Zihao.github.io. */
+.news-panel, .publications-panel, .timeline-panel {
     --news-line: rgba(58, 52, 44, 0.14);
     --news-line-strong: rgba(58, 52, 44, 0.28);
     --news-accent: #b04a36;
@@ -101,6 +102,9 @@
     scrollbar-width: thin;
     scrollbar-color: #cbd5e1 transparent;
 }
+.timeline-panel__body {
+    padding-top: .25rem;
+}
 .page__content .news-timeline { margin: 0; padding: 0; list-style: none; }
 .news-timeline__item { position: relative; padding-left: 1.65rem; margin-bottom: 1.4rem; }
 .news-timeline__item:last-child { margin-bottom: 0; }
@@ -147,6 +151,7 @@ body.homepage {
 .homepage .page__content > ul,
 .homepage .page__content > ol,
 .homepage .news-panel__body,
+.homepage .timeline-panel__body,
 .homepage .sidebar .author__bio,
 .homepage .sidebar .author__urls li {
     font-size: 17px;

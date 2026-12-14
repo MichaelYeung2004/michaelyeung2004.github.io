@@ -189,11 +189,39 @@
     });
   }
   var progress = document.querySelector('.reading-progress');
+  var backToTop = document.createElement('button');
+  backToTop.type = 'button';
+  backToTop.className = 'back-to-top';
+  backToTop.setAttribute('aria-label', '回到顶部');
+  backToTop.title = '回到顶部';
+  backToTop.innerHTML = '<i class="fas fa-chevron-up" aria-hidden="true"></i>';
+  backToTop.addEventListener('click', function () {
+    var startY = window.scrollY || document.documentElement.scrollTop || 0;
+    var reduced = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    var root = document.scrollingElement || document.documentElement;
+    if (reduced) {
+      window.scrollTo(0, 0);
+      root.scrollTop = 0;
+      return;
+    }
+    window.scrollTo({ top: 0, left: 0, behavior: 'smooth' });
+    window.setTimeout(function () {
+      var curY = window.scrollY || document.documentElement.scrollTop || 0;
+      if (startY > 0 && curY >= startY - 2) {
+        window.scrollTo(0, 0);
+        root.scrollTop = 0;
+        document.body.scrollTop = 0;
+      }
+    }, 150);
+  });
+  document.body.appendChild(backToTop);
+
   function onScroll() {
     var rect = content.getBoundingClientRect();
     var distance = content.offsetHeight - window.innerHeight;
     var value = distance > 0 ? Math.min(1, Math.max(0, -rect.top / distance)) : (rect.top <= 0 ? 1 : 0);
     progress.style.transform = 'scaleX(' + value + ')';
+    backToTop.classList.toggle('is-visible', window.scrollY > Math.max(360, window.innerHeight * 0.75));
     var current = 0;
     headings.forEach(function (heading, index) { if (heading.getBoundingClientRect().top <= navbarHeight + 10) current = index; });
     links.forEach(function (link, index) { if (index === current) link.setAttribute('aria-current', 'location'); else link.removeAttribute('aria-current'); });
@@ -201,6 +229,102 @@
   window.addEventListener('scroll', onScroll, { passive: true });
   window.addEventListener('resize', onScroll);
   onScroll();
+
+  // Add language badge and one-click copy button to fenced code blocks.
+  var langNames = {
+    py: 'Python', python: 'Python', bash: 'Bash', sh: 'Shell', shell: 'Shell',
+    yaml: 'YAML', yml: 'YAML', powershell: 'PowerShell', ps1: 'PowerShell',
+    md: 'Markdown', markdown: 'Markdown', html: 'HTML', css: 'CSS', scss: 'SCSS',
+    js: 'JavaScript', javascript: 'JavaScript', ts: 'TypeScript', typescript: 'TypeScript',
+    json: 'JSON', cpp: 'C++', c: 'C', text: 'Text', plaintext: 'Text'
+  };
+  function copyText(text) {
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      return navigator.clipboard.writeText(text);
+    }
+    return new Promise(function (resolve, reject) {
+      var area = document.createElement('textarea');
+      area.value = text;
+      area.style.position = 'fixed';
+      area.style.opacity = '0';
+      document.body.appendChild(area);
+      area.select();
+      try {
+        document.execCommand('copy') ? resolve() : reject();
+      } catch (err) {
+        reject(err);
+      } finally {
+        area.remove();
+      }
+    });
+  }
+  content.querySelectorAll('.highlighter-rouge').forEach(function (block) {
+    var code = block.querySelector('pre code') || block.querySelector('pre');
+    if (!code) return;
+    var match = block.className.match(/\blanguage-([a-z0-9+#-]+)\b/i);
+    var rawLang = match ? match[1].toLowerCase() : '';
+    var label = rawLang ? (langNames[rawLang] || rawLang.toUpperCase()) : '';
+    var bar = document.createElement('div');
+    bar.className = 'code-block-bar';
+    var dots = document.createElement('span');
+    dots.className = 'code-block-dots';
+    dots.setAttribute('aria-hidden', 'true');
+    dots.innerHTML = '<i></i><i></i><i></i>';
+    bar.appendChild(dots);
+    if (label) {
+      var tag = document.createElement('span');
+      tag.className = 'code-block-lang';
+      tag.textContent = label;
+      bar.appendChild(tag);
+    }
+    var btn = document.createElement('button');
+    btn.type = 'button';
+    btn.className = 'code-copy-btn';
+    btn.textContent = '复制';
+    btn.setAttribute('aria-label', '复制代码');
+    var timer = null;
+    btn.addEventListener('click', function () {
+      copyText(code.textContent.replace(/\n$/, '')).then(function () {
+        btn.textContent = '已复制 ✓';
+        btn.classList.add('is-copied');
+        window.clearTimeout(timer);
+        timer = window.setTimeout(function () {
+          btn.textContent = '复制';
+          btn.classList.remove('is-copied');
+        }, 1800);
+      }).catch(function () {});
+    });
+    bar.appendChild(btn);
+    block.classList.add('has-code-bar');
+    block.insertBefore(bar, block.firstChild);
+  });
+
+  // Lightweight native <dialog> lightbox for article images.
+  var articleImages = content.querySelectorAll('.md-image img');
+  if (articleImages.length && typeof HTMLDialogElement === 'function') {
+    var dialog = document.createElement('dialog');
+    dialog.className = 'blog-lightbox';
+    dialog.innerHTML = '<div class="blog-lightbox__frame"><button type="button" class="blog-lightbox__close" aria-label="关闭预览">&times;</button><img alt=""><p class="blog-lightbox__caption" hidden></p></div>';
+    document.body.appendChild(dialog);
+    var previewImg = dialog.querySelector('img');
+    var previewCap = dialog.querySelector('.blog-lightbox__caption');
+    var closeBtn = dialog.querySelector('.blog-lightbox__close');
+    var closeLightbox = function () { if (dialog.open) dialog.close(); };
+    closeBtn.addEventListener('click', closeLightbox);
+    previewImg.addEventListener('click', closeLightbox);
+    dialog.addEventListener('click', function (event) { if (event.target === dialog) closeLightbox(); });
+    articleImages.forEach(function (img) {
+      img.addEventListener('click', function () {
+        previewImg.src = img.currentSrc || img.src;
+        previewImg.alt = img.alt || '';
+        var cap = (img.alt || '').trim();
+        previewCap.textContent = cap;
+        previewCap.hidden = !cap;
+        dialog.showModal();
+      });
+    });
+  }
+
   content.querySelectorAll('table').forEach(function (table) {
     var wrapper = document.createElement('div');
     wrapper.className = 'table-scroll';

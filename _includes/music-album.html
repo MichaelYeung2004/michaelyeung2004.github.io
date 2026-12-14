@@ -8,6 +8,7 @@
     <div class="music-album__cover music-tone-{{ album.tone | default: 'sage' | slugify }}">
       <div class="music-album__scenery" aria-hidden="true"><i class="music-album__back"></i><i class="music-album__wall music-album__wall--left"></i><i class="music-album__wall music-album__wall--right"></i><i class="music-album__floor"></i></div>
       <span class="music-album__mount" aria-hidden="true"></span>
+      {% if cover_url and cover_url != '' %}<span class="music-album__vinyl" aria-hidden="true"><i></i></span>{% endif %}
       <div class="music-album__jacket">
       {% if cover_url and cover_url != '' %}<img src="{{ cover_url | escape }}"{% if full_cover_url and full_cover_url != '' and full_cover_url != cover_url %} data-full-src="{{ full_cover_url | escape }}"{% endif %} alt="{{ album.title | escape }} 专辑封面" width="600" height="600" loading="{% if include.eager %}eager{% else %}lazy{% endif %}"{% if include.priority %} fetchpriority="high"{% endif %} decoding="async">{% else %}<div class="music-album__placeholder" aria-hidden="true"><span>LP</span><i></i><span>{{ album.artist | escape }}</span></div>{% endif %}
       </div>

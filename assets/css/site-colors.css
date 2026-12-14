@@ -1,4 +1,11 @@
-/* Bright-blue site palette; homepage main content and paper cards stay deep blue. */
+/* Bright-blue site palette; homepage main content and paper cards stay deep blue.
+   Includes smooth cross-document View Transitions in supporting browsers. */
+@view-transition { navigation: auto; }
+@media (prefers-reduced-motion: reduce) {
+  ::view-transition-group(*),
+  ::view-transition-old(*),
+  ::view-transition-new(*) { animation: none !important; }
+}
 :root { --site-background: #faf9f6; }
 body { --site-blue: #007bff; }
 body.site-page, body.bg-light { background-color: var(--site-background) !important; }
